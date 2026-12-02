@@ -1,0 +1,126 @@
+/* Shared theme values keep the dashboard colors and typography consistent. */
+:root{--ink:#252637;--muted:#5e6273;--line:#e6e5ed;--indigo:#504792;--paper:#f7f6f3;--lavender:#eeebfa;--bs-body-font-family:"DM Sans",system-ui,sans-serif}
+body{background:var(--paper);color:var(--ink)}
+.shell{width:min(1192px,calc(100% - 72px));margin-inline:auto}
+.masthead{background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.75rem;min-height:66px;font-size:1.0625rem;font-weight:800}
+.brand-mark{width:35px;height:35px;background:var(--indigo);border-radius:9px;display:grid;align-content:center;gap:4px;padding:8px;flex:none}
+.brand-mark i{position:relative;height:1px;background:#c9c3e7}
+.brand-mark i::after{content:"";position:absolute;top:-2px;left:4px;width:5px;height:5px;background:#fff;border-radius:50%}
+.brand-mark i:nth-child(2)::after{left:11px}
+.demo{padding:3px 8px;border-radius:5px;background:var(--lavender);color:#4d467a;font-size:.75rem;font-weight:700}
+main{padding-block:34px 40px}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:23px}
+h1{font-size:2.25rem;line-height:1.12;letter-spacing:-.05em;font-weight:800;margin:0 0 7px}
+p{color:var(--muted);margin:0}
+.btn.reset{color:#555268;font-size:.875rem;text-decoration:underline;text-underline-offset:3px;padding-inline:0;min-height:40px}
+/* Desktop summary cards share four equal columns. */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.metric{display:flex;align-items:center;gap:12px;background:white;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.metric-symbol{display:grid;place-items:center;background:var(--lavender);color:var(--indigo);border-radius:8px;width:38px;height:38px;flex:none}
+.metric-symbol.green{background:#e7f4ed;color:#246345;font-size:.75rem}
+.metric-symbol.amber{background:#fff1de;color:#8a531c;font-size:.75rem}
+.metric div>span{font-size:.8125rem;color:var(--muted);display:block}
+.metric strong{font-size:1.35rem;line-height:1.1}
+.catalog{background:white;border:1px solid var(--line);border-radius:12px;overflow:clip}
+/* The search field takes the remaining space beside the two filters. */
+.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,205px) minmax(0,175px);gap:14px;padding:17px 20px 12px}
+.filters label{display:block;font-weight:700;font-size:.875rem;margin-bottom:5px}
+.form-control,.form-select{height:41px;border-color:#d9d8e3;color:var(--ink);font-size:.9375rem}
+.search-box{position:relative}
+.search-box span{position:absolute;width:13px;height:13px;border:1.5px solid #66677d;border-radius:50%;top:12px;left:12px;pointer-events:none}
+.search-box span::after{content:"";position:absolute;width:6px;height:1.5px;background:#66677d;transform:rotate(45deg);top:10px;left:8px}
+.search-box input{padding-left:34px}
+.results{padding:1px 20px 12px;color:var(--muted);font-size:.875rem}
+/* Desktop rows align products, SKUs, storefront statuses, and actions. */
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 12px;text-align:left;border-top:1px solid var(--line)}
+tr>*:first-child{padding-left:20px}
+tr>*:last-child{padding-right:20px;text-align:right}
+thead{background:#f7f7fb}
+thead th{font-size:.8125rem;color:#515468;font-weight:700}
+tbody th{font-weight:700;font-size:.9375rem}
+tbody tr:hover{background:#fbfaff}
+.product{display:flex;align-items:center;gap:10px}
+.phone-icon{display:grid;place-items:center;width:29px;height:32px;flex:none;background:#efedf7;color:#635990;border-radius:6px}
+.phone-icon::before{content:"";width:9px;height:15px;border:1.5px solid currentColor;border-radius:3px;background:radial-gradient(circle,currentColor 1px,transparent 1.1px) center 10px / 5px 4px no-repeat}
+code{font-family:"IBM Plex Mono",monospace;color:#56576c;font-size:.8125rem}
+/* Badges use text plus color so the status is readable without color cues. */
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:20px;font-weight:700;font-size:.875rem;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.pill.active{color:#245e41;background:#e7f4ed}
+.pill.draft{color:#825118;background:#fff1dc}
+/* Override Bootstrap button variables to match the dashboard palette. */
+.btn-primary{--bs-btn-bg:#504792;--bs-btn-border-color:#504792;--bs-btn-hover-bg:#41397c;--bs-btn-hover-border-color:#41397c;--bs-btn-active-bg:#41397c;--bs-btn-active-border-color:#41397c;--bs-btn-disabled-bg:#68618e;--bs-btn-disabled-border-color:#68618e}
+.btn-outline-primary{--bs-btn-color:#504792;--bs-btn-border-color:#dcd7ed;--bs-btn-hover-color:#403772;--bs-btn-hover-bg:#eeebfa;--bs-btn-hover-border-color:#c9c0e6;--bs-btn-active-bg:#504792;--bs-btn-active-border-color:#504792}
+.manage{font-size:.875rem;font-weight:700;padding:6px 10px;white-space:nowrap}
+/* Keep the active keyboard control easy to locate. */
+:focus-visible,.btn:focus-visible,.form-control:focus,.form-select:focus,.form-check-input:focus{outline:2px solid #6657b3;outline-offset:2px;box-shadow:none}
+.form-check-input:checked{background-color:var(--indigo);border-color:var(--indigo)}
+.empty{text-align:center;padding:36px 15px 44px;border-top:1px solid var(--line)}
+.empty h2{font-size:1.15rem;font-weight:800}
+.empty .btn{margin-top:14px}
+/* Set a comfortable desktop width for the Bootstrap listings panel. */
+.offcanvas{--bs-offcanvas-width:460px;--bs-offcanvas-bg:#fff}
+.offcanvas-header,.panel-footer{padding:18px 22px;border-bottom:1px solid var(--line)}
+.offcanvas-title{font-size:1.25rem;font-weight:800}
+.offcanvas-body{padding:19px 22px}
+.selected-product,.review{background:#f7f6fc;border:1px solid var(--line);border-radius:9px;padding:14px}
+.selected-product h3,.review h3,legend{font-size:1rem;font-weight:800;margin:0 0 7px}
+fieldset,.review{margin-top:21px}
+.store-option,.status-choice label{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer}
+.store-option+.store-option{margin-top:7px}
+.store-option .pill{margin-left:auto}
+.status-choice{display:flex;gap:8px}
+.status-choice label{flex:1}
+.form-check-input{margin:0;flex:none}
+.review ul{margin:0;padding-left:1.1rem}
+.review p,.review li{font-size:.9rem}
+.panel-footer,.dialog-actions{display:flex;justify-content:flex-end;gap:9px}
+.panel-footer{border-top:1px solid var(--line);border-bottom:0}
+/* Keep confirmation and Undo controls together in a compact notification. */
+.toast{--bs-toast-max-width:380px}
+.toast-body{display:flex;align-items:center;gap:10px}
+.toast-body>div{flex:1}
+.toast-body .btn-close{flex:none}
+dialog{width:min(440px,calc(100% - 30px));border:1px solid var(--line);border-radius:12px;padding:21px;color:var(--ink)}
+dialog::backdrop{background:#20203580}
+dialog h2{font-size:1.25rem;font-weight:800}
+.dialog-actions{margin-top:18px}
+/* Storefront labels appear inside each row only in the stacked layout. */
+.mobile-label{display:none}
+/* Tighten desktop spacing before switching to stacked rows. */
+@media(max-width:850px){
+.shell{width:calc(100% - 32px)}
+th,td{padding-inline:8px}
+tr>*:first-child{padding-left:12px}
+tr>*:last-child{padding-right:12px}
+}
+/* At phone widths the search spans both columns and each listing row stacks. */
+@media(max-width:700px){
+main{padding-top:23px}
+.intro{align-items:start;flex-wrap:wrap;gap:2px;margin-bottom:14px}
+h1{font-size:1.9rem}
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.metric{padding:8px;gap:7px}
+.metric-symbol{width:29px;height:29px}
+.filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}
+.search-field{grid-column:1/-1}
+.results{padding-inline:12px}
+table,tbody{display:block}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding:12px;border-top:1px solid var(--line)}
+tbody tr>*,tbody tr>*:first-child,tbody tr>*:last-child{border:0;padding:0}
+tbody tr>td:nth-child(n+3){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mobile-label{display:inline;font-size:.875rem;color:var(--muted)}
+tbody tr>td:last-child{justify-content:flex-end;margin-top:2px}
+.product{gap:6px}
+}
+/* Move the SKU to its own line when space is tight. */
+@media(max-width:360px){tbody tr>td:nth-child(2){grid-column:1/-1;padding-left:35px}.brand{gap:7px}}
+@media(max-width:380px){
+.brand{font-size:.9375rem}
+.demo{white-space:nowrap}
+.filters .form-select{font-size:.8125rem;padding-left:8px;padding-right:23px;background-position:right 5px center}
+.metric div>span{font-size:.75rem}
+}
